@@ -143,10 +143,30 @@ class GraphApiGroupsIdentityProviderMapperTest {
     void updateBrokeredUserKeepsGroupsWhenAllWouldBeRemoved() throws IOException {
         GroupModel financeGroup = group("g-finance", "Finance Members");
         GroupModel salesGroup = group("g-sales", "Sales Members");
-        UserModel user = updateBrokeredUserWithoutMappedAzureGroups(null, financeGroup, salesGroup);
+        UserModel user = updateBrokeredUserWithoutMappedAzureGroups(Map.of("keep-groups-when-all-would-be-removed", "true"), financeGroup, salesGroup);
 
         verify(user, never()).leaveGroup(any());
         verify(user, never()).joinGroup(any());
+    }
+
+    @Test
+    void updateBrokeredUserRemovesAllGroupsWhenMapperHasNoConfig() throws IOException {
+        GroupModel financeGroup = group("g-finance", "Finance Members");
+        GroupModel salesGroup = group("g-sales", "Sales Members");
+        UserModel user = updateBrokeredUserWithoutMappedAzureGroups(null, financeGroup, salesGroup);
+
+        verify(user, times(1)).leaveGroup(financeGroup);
+        verify(user, times(1)).leaveGroup(salesGroup);
+    }
+
+    @Test
+    void updateBrokeredUserRemovesAllGroupsWhenKeepingIsNotSet() throws IOException {
+        GroupModel financeGroup = group("g-finance", "Finance Members");
+        GroupModel salesGroup = group("g-sales", "Sales Members");
+        UserModel user = updateBrokeredUserWithoutMappedAzureGroups(Map.of(), financeGroup, salesGroup);
+
+        verify(user, times(1)).leaveGroup(financeGroup);
+        verify(user, times(1)).leaveGroup(salesGroup);
     }
 
     @Test
