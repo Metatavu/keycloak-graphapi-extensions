@@ -6,6 +6,7 @@ This repository provides custom Keycloak extensions that enable integration with
 
 | Extension version | Built against Keycloak | Tested with Keycloak |
 |---|---|---|
+| 1.3.1 | 26.4.7 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
 | 1.3.0 | 26.4.7 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
 | 1.2.2 | 26.3.5 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
 | 1.2.1 | 26.3.5 | 26.1.5, 26.3.5 |
@@ -41,7 +42,7 @@ The Graph API Groups mapper maps Azure groups to Keycloak groups by Azure group 
 
 On every login, the mapper adds the user to the mapped Keycloak groups of the user's Azure groups and removes the user from the other Keycloak groups in the mapping. Keycloak groups that are not in the mapping are not changed.
 
-The setting *Keep groups when all would be removed* (disabled by default and when not set) keeps the user in the mapped Keycloak groups when a login would remove the user from all of them without adding any. It is meant for an Entra that may return an incomplete group list, for example an empty one, and prevents the user from losing all permissions because of it. Removals from some of the groups are always applied. When the setting is enabled and a user really is removed from all mapped Azure groups, the Keycloak groups need to be removed manually. In versions 1.2.1 – 1.2.2 the setting was enabled by default and also when not set; from 1.3.0 a mapper without the setting removes the groups, and a mapper saved with the setting enabled keeps them.
+The setting *Keep groups when all would be removed* (disabled by default and when not set) keeps the user in the mapped Keycloak groups when a login would remove the user from all of them without adding any. It is meant for an Entra that may return an incomplete group list, for example an empty one, and prevents the user from losing all permissions because of it. Removals from some of the groups are always applied. When the setting is enabled and a user really is removed from all mapped Azure groups, the Keycloak groups need to be removed manually. In versions 1.2.1 – 1.3.0 the setting was enabled by default and also when not set; from 1.3.1 a mapper without the setting removes the groups, and a mapper saved with the setting enabled keeps them.
 
 The group sync is skipped for a login, leaving group memberships and the group names attributes unchanged, when the Graph API access token cannot read group names: its `scp` claim contains none of `GroupMember.Read.All`, `GroupMember.ReadWrite.All`, `Group.Read.All`, `Group.ReadWrite.All`, `Directory.Read.All`, `Directory.ReadWrite.All` or `Directory.AccessAsUser.All`, or Graph API returns the user's groups without any display names. Graph API returns group memberships with ids only in that case, so the groups cannot be mapped. A warning `Graph API group sync skipped [...]` with the reason is logged.
 
