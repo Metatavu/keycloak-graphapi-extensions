@@ -32,9 +32,9 @@ public class GraphApiGroupsIdentityProviderMapper extends AbstractGraphApiIdenti
         ProviderConfigProperty keepGroupsProperty = new ProviderConfigProperty();
         keepGroupsProperty.setName(CONFIG_KEEP_GROUPS_WHEN_ALL_WOULD_BE_REMOVED);
         keepGroupsProperty.setLabel("Keep groups when all would be removed");
-        keepGroupsProperty.setHelpText("When a login would remove the user from all managed groups without joining any, keep the user in the groups. Graph API may return an incomplete group list, so this prevents losing all permissions because of it. Removals from some of the groups are always applied. Enabled when not set.");
+        keepGroupsProperty.setHelpText("When a login would remove the user from all managed groups without joining any, keep the user in the groups. Graph API may return an incomplete group list, so this prevents losing all permissions because of it. Removals from some of the groups are always applied. Disabled when not set.");
         keepGroupsProperty.setType(ProviderConfigProperty.BOOLEAN_TYPE);
-        keepGroupsProperty.setDefaultValue(Boolean.TRUE.toString());
+        keepGroupsProperty.setDefaultValue(Boolean.FALSE.toString());
         configProperties.add(keepGroupsProperty);
     }
 
@@ -193,7 +193,7 @@ public class GraphApiGroupsIdentityProviderMapper extends AbstractGraphApiIdenti
 
     /**
      * Returns whether the user is kept in the managed groups when a login would remove the user from all of them.
-     * Enabled when not configured, so that existing mappers get the protection.
+     * Disabled when not configured.
      *
      * @param mapperModel mapper model
      * @return whether the user is kept in the managed groups
@@ -201,10 +201,10 @@ public class GraphApiGroupsIdentityProviderMapper extends AbstractGraphApiIdenti
     private boolean isKeepGroupsWhenAllWouldBeRemoved(IdentityProviderMapperModel mapperModel) {
         Map<String, String> config = mapperModel.getConfig();
         if (config == null) {
-            return true;
+            return false;
         }
 
-        return !Boolean.FALSE.toString().equalsIgnoreCase(config.get(CONFIG_KEEP_GROUPS_WHEN_ALL_WOULD_BE_REMOVED));
+        return Boolean.TRUE.toString().equalsIgnoreCase(config.get(CONFIG_KEEP_GROUPS_WHEN_ALL_WOULD_BE_REMOVED));
     }
 
     /**
