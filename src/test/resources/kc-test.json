@@ -1417,6 +1417,7 @@
       "identityProviderMapper": "graph-api-groups-identity-provider-mapper",
       "config": {
         "syncMode": "INHERIT",
+        "keep-groups-when-all-would-be-removed": "true",
         "graph-api-group-mapping": "[{\"key\":\"Finance+Group\",\"value\":\"finance\"},{\"key\":\"Sales+Group\",\"value\":\"sales\"},{\"key\":\"Oulu+Team\",\"value\":\"parent/child\"}]"
       }
     },
