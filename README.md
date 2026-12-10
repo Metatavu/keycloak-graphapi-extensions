@@ -6,18 +6,20 @@ This repository provides custom Keycloak extensions that enable integration with
 
 | Extension version | Built against Keycloak | Tested with Keycloak |
 |---|---|---|
-| 1.2.2 | 26.3.5 | 26.1.5, 26.3.5 |
+| 1.3.0 | 26.4.7 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
+| 1.2.2 | 26.3.5 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
 | 1.2.1 | 26.3.5 | 26.1.5, 26.3.5 |
 | 1.2.0 | 26.3.5 | 26.1.5, 26.3.5 |
 | 1.0.0 – 1.1.17 | 26.1.2 | 26.1.2 |
 
-Tested means that the integration tests pass against the Keycloak version. To run them against another version, build the jar and run the tests with the version as a property, for example:
+Tested means that the integration tests pass against the Keycloak version. To run them against another version, first build the jar against the Keycloak version in `gradle.properties`, as it is released, and then run the tests with the other version as a property, excluding the jar task so that the jar is not rebuilt against that version, for example:
 
 ```
-./gradlew jar test -PkeycloakVersion=26.1.5
+./gradlew clean jar
+./gradlew test -x jar -PkeycloakVersion=26.1.5
 ```
 
-The tests deploy every jar in `build/libs`, so remove jars of other extension versions from there first.
+The tests deploy every jar in `build/libs`. `clean` removes jars of other extension versions from there.
 
 ## Configuration
 
