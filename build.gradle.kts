@@ -56,6 +56,10 @@ tasks.named<Test>("test") {
     environment("KEYCLOAK_VERSION", keycloakVersion)
     environment("JACOCO_AGENT", jacocoAgent)
 
+    // The Keycloak BOM enforces its own OpenTelemetry version in the test classpath, which
+    // can break Selenium's OpenTelemetry tracing, so the tracing is disabled
+    systemProperty("webdriver.remote.enableTracing", "false")
+
     useJUnitPlatform()
 }
 
