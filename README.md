@@ -6,7 +6,7 @@ This repository provides custom Keycloak extensions that enable integration with
 
 | Extension version | Built against Keycloak | Tested with Keycloak |
 |---|---|---|
-| 1.4.0 | 26.8.3 | 26.8.3 |
+| 1.4.0 | 26.8.3 | [keycloak-compatibility.json](keycloak-compatibility.json) |
 | 1.3.1 | 26.4.7 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
 | 1.3.0 | 26.4.7 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
 | 1.2.2 | 26.3.5 | 26.1.5, 26.2.5, 26.3.5, 26.4.7 |
@@ -14,7 +14,9 @@ This repository provides custom Keycloak extensions that enable integration with
 | 1.2.0 | 26.3.5 | 26.1.5, 26.3.5 |
 | 1.0.0 – 1.1.17 | 26.1.2 | 26.1.2 |
 
-From 1.4.0 on, only the Keycloak version the extension is built against is supported. Use 1.3.1 with older Keycloak versions.
+From 1.4.0 on, the supported Keycloak versions are the ones listed for the extension version in `keycloak-compatibility.json`. Use 1.3.1 with older Keycloak versions.
+
+The workflow *Keycloak compatibility* runs the integration tests of the latest released extension on each new Keycloak release. If they pass, it adds the Keycloak version to the list, and no new release is needed. If they don't, it opens a pull request that builds against the new version, or an issue when that doesn't pass the tests either. Start it by hand to test a certain Keycloak version.
 
 Tested means that the integration tests pass against the Keycloak version. To run them against another version, first build the jar against the Keycloak version in `gradle.properties`, as it is released, and then run the tests with the other version as a property, excluding the jar task so that the jar is not rebuilt against that version, for example:
 
